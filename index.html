@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>DevRush</title>
+
+  <style>
+    :root{
+      --bg1:#050814;
+      --bg2:#0a0f26;
+      --glass: rgba(255,255,255,.06);
+      --border: rgba(255,255,255,.10);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.62);
+      --shadow: 0 18px 55px rgba(0,0,0,.45);
+      --pill: 999px;
+
+      /* Blue Gradient */
+      --blue: linear-gradient(135deg, #2563eb, #38bdf8);
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui;
+      font-size:16px;
+      color: var(--text);
+      background:
+        radial-gradient(900px 420px at 30% 20%, rgba(37,99,235,.25), transparent 60%),
+        radial-gradient(800px 460px at 70% 40%, rgba(56,189,248,.18), transparent 62%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        linear-gradient(120deg, rgba(255,255,255,.05), transparent 30%),
+        linear-gradient(240deg, rgba(255,255,255,.04), transparent 30%);
+      opacity:.35;
+      pointer-events:none;
+    }
+
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:18px 18px 44px;
+    }
+
+    /* Top Bar */
+    .topbar{
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:14px;
+      padding:12px;
+    }
+
+    .brand{
+      font-weight:650;
+      color: rgba(255,255,255,.88);
+      font-size:15px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .brand .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background: var(--blue);
+      box-shadow: 0 0 25px rgba(56,189,248,.6);
+    }
+
+    /* Blue Join Button */
+    .join{
+      border:none;
+      background: var(--blue);
+      color: white;
+      padding:9px 18px;
+      border-radius: var(--pill);
+      font-size:14px;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow: 0 0 20px rgba(56,189,248,.45);
+      transition: transform 0.2s ease;
+    }
+
+    .join:hover{ transform: scale(1.05); }
+
+    /* Hero */
+    .hero{
+      margin-top:30px;
+      min-height: calc(100vh - 140px);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:28px;
+    }
+
+    .glass-card{
+      width:min(650px, 92vw);
+      background: var(--glass);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      text-align:center;
+    }
+
+    .glass-card h1{
+      margin:0 0 10px;
+      font-size:38px;
+      font-weight:900;
+    }
+
+    .glass-card p{
+      margin:0;
+      color: var(--muted);
+      font-size:15px;
+    }
+
+    /* Stats */
+    .stats{
+      display:flex;
+      gap:40px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+
+    .stat{
+      text-align:center;
+      min-width:90px;
+    }
+
+    .stat .num{
+      font-weight:900;
+      font-size:26px;
+    }
+
+    .stat .lbl{
+      margin-top:6px;
+      font-size:13px;
+      color: rgba(255,255,255,.55);
+    }
+
+    /* Features */
+    .features{
+      width:min(780px, 92vw);
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .fcard{
+      background: rgba(0,0,0,.18);
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: 12px;
+      padding:18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+      backdrop-filter: blur(10px);
+      text-align:left;
+    }
+
+    .fcard h3{
+      margin:0 0 6px;
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .fcard p{
+      margin:0;
+      font-size:13px;
+      color: rgba(255,255,255,.65);
+    }
+
+    /* ✅ Speed Highlight Blue */
+    .highlight{
+      background: var(--blue);
+      border: none;
+      color: white;
+      box-shadow: 0 0 25px rgba(56,189,248,.65);
+    }
+    .highlight p{ color: rgba(255,255,255,.92); }
+
+    /* Modules */
+    .modules-wrap{
+      width:min(780px, 92vw);
+      text-align:center;
+    }
+
+    .modules-title{
+      margin: 22px 0 14px;
+      font-weight:800;
+      font-size:16px;
+    }
+
+    .modules{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:16px;
+    }
+
+    .module{
+      padding:14px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(0,0,0,.18);
+      font-size:14px;
+      font-weight:600;
+      cursor:pointer;
+      user-select:none;
+    }
+
+    /* ✅ Glass UI active button blue */
+    .module.active{
+      background: var(--blue);
+      border: none;
+      color: white;
+      font-weight:800;
+      box-shadow: 0 0 22px rgba(56,189,248,.65);
+    }
+
+    footer{
+      margin-top:25px;
+      font-size:12px;
+      opacity:.6;
+      text-align:center;
+    }
+
+    @media (max-width: 860px){
+      .features{grid-template-columns: 1fr;}
+      .modules{grid-template-columns: 1fr;}
+    }
+
+    /* Floating blue dot like video */
+    .float-btn{
+      position:fixed;
+      right:14px;
+      top:50%;
+      transform: translateY(-50%);
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background: var(--blue);
+      cursor:pointer;
+      box-shadow: 0 0 20px rgba(56,189,248,.55);
+      border:1px solid rgba(255,255,255,.2);
+      z-index:40;
+    }
+
+    /* Modal */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,.38);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding:16px;
+      z-index:60;
+    }
+    .overlay.show{ display:flex; }
+
+    .modal{
+      width:min(420px, 92vw);
+      background: rgba(255,255,255,.08);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius: 14px;
+      padding:22px;
+      text-align:center;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 22px 60px rgba(0,0,0,.55);
+    }
+
+    .spinner{
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      border:3px solid rgba(255,255,255,.25);
+      border-top-color: rgba(56,189,248,.95);
+      margin:0 auto 10px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin{ to{ transform: rotate(360deg); } }
+
+    .modal h4{
+      font-size:16px;
+      margin:0 0 6px;
+    }
+
+    .modal p{
+      font-size:13px;
+      color: rgba(255,255,255,.72);
+      margin:0;
+    }
+
+    .skip{
+      display:inline-block;
+      margin-top:10px;
+      font-size:12px;
+      color: rgba(56,189,248,.95);
+      cursor:pointer;
+      text-decoration:none;
+    }
+
+    /* Unlocked screen */
+    .unlocked{
+      position:fixed;
+      inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: var(--blue);
+      z-index:70;
+      padding:16px;
+    }
+    .unlocked.show{ display:flex; }
+
+    .unlocked-card{
+      width:min(420px, 92vw);
+      background: rgba(255,255,255,.95);
+      color:#0b1220;
+      border-radius:14px;
+      padding:22px;
+      text-align:center;
+      box-shadow: 0 24px 70px rgba(0,0,0,.35);
+    }
+
+    .unlocked-card h2{
+      font-size:18px;
+      margin:0 0 8px;
+    }
+
+    .unlocked-card p{
+      margin:0 0 14px;
+      font-size:13px;
+      opacity:.75;
+    }
+
+    .btn{
+      border:none;
+      padding:10px 18px;
+      border-radius: var(--pill);
+      background:#0b1220;
+      color:white;
+      cursor:pointer;
+      font-size:14px;
+      font-weight:700;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+
+    <!-- Top Bar -->
+    <div class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        DevRush Build. Fix. Escape.
+      </div>
+
+      <!-- ✅ WORKING JOIN NOW -->
+      <button class="join" id="joinBtn">Join Now</button>
+    </div>
+
+    <main class="hero">
+      <section class="glass-card">
+        <h1>Build Under Pressure</h1>
+        <p>Speed, precision, and creativity decide the winner.</p>
+      </section>
+
+      <section class="stats">
+        <div class="stat">
+          <div class="num">15+</div>
+          <div class="lbl">Minutes</div>
+        </div>
+        <div class="stat">
+          <div class="num">30</div>
+          <div class="lbl">Points</div>
+        </div>
+        <div class="stat">
+          <div class="num">1</div>
+          <div class="lbl">Winner</div>
+        </div>
+      </section>
+
+      <section class="features">
+        <div class="fcard">
+          <h3>Precision</h3>
+          <p>Exact spacing and alignment.</p>
+        </div>
+
+        <div class="fcard highlight">
+          <h3>Speed</h3>
+          <p>Time works against you.</p>
+        </div>
+
+        <div class="fcard">
+          <h3>Focus</h3>
+          <p>No distractions allowed.</p>
+        </div>
+      </section>
+
+      <section class="modules-wrap">
+        <div class="modules-title">Challenge Modules</div>
+        <div class="modules">
+          <div class="module">Layout Replication</div>
+          <div class="module">CSS Styling</div>
+          <div class="module active">Glass UI</div>
+          <div class="module">Color Theory</div>
+          <div class="module">Spacing Logic</div>
+          <div class="module">Time Control</div>
+        </div>
+      </section>
+
+      <footer>© WebNest 2026</footer>
+    </main>
+  </div>
+
+  <!-- Floating dot -->
+  <div class="float-btn" id="floatBtn" title="Open Challenge"></div>
+
+  <!-- Preparing modal -->
+  <div class="overlay" id="overlay">
+    <div class="modal">
+      <div class="spinner"></div>
+      <h4>Preparing Your Challenge</h4>
+      <p>You will be redirected in <span id="count">5</span> seconds</p>
+      <a class="skip" id="skipLink">Skip & Continue</a>
+    </div>
+  </div>
+
+  <!-- Unlocked screen -->
+  <div class="unlocked" id="unlocked">
+    <div class="unlocked-card">
+      <h2>Challenge Unlocked 🚀</h2>
+      <p>Your timer starts now. Good luck!</p>
+      <button class="btn" id="backBtn">Back to Home</button>
+    </div>
+  </div>
+
+  <script>
+    const joinBtn = document.getElementById("joinBtn");
+    const floatBtn = document.getElementById("floatBtn");
+
+    const overlay = document.getElementById("overlay");
+    const unlocked = document.getElementById("unlocked");
+    const countEl = document.getElementById("count");
+    const skipLink = document.getElementById("skipLink");
+    const backBtn = document.getElementById("backBtn");
+
+    let timer = null;
+
+    function openUnlocked(){
+      overlay.classList.remove("show");
+      unlocked.classList.add("show");
+    }
+
+    function startPreparing(){
+      overlay.classList.add("show");
+
+      let count = 5;
+      countEl.textContent = count;
+
+      clearInterval(timer);
+      timer = setInterval(() => {
+        count--;
+        countEl.textContent = count;
+        if(count <= 0){
+          clearInterval(timer);
+          openUnlocked();
+        }
+      }, 1000);
+    }
+
+    joinBtn.addEventListener("click", startPreparing);
+    floatBtn.addEventListener("click", startPreparing);
+
+    skipLink.addEventListener("click", (e) => {
+      e.preventDefault();
+      clearInterval(timer);
+      openUnlocked();
+    });
+
+    backBtn.addEventListener("click", () => {
+      unlocked.classList.remove("show");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // close modal on outside click
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay){
+        clearInterval(timer);
+        overlay.classList.remove("show");
+      }
+    });
+
+    // esc key closes everything
+    window.addEventListener("keydown", (e) => {
+      if(e.key === "Escape"){
+        clearInterval(timer);
+        overlay.classList.remove("show");
+        unlocked.classList.remove("show");
+      }
+    });
+  </script>
+</body>
+</html>
